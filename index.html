@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSA Visualizer Pro</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0F172A;
+    color:white;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:#1E293B;
+}
+
+nav h2{
+    color:#38BDF8;
+}
+
+nav a{
+    margin-left:15px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#38BDF8;
+}
+
+/* SECTION */
+.section{
+    display:none;
+    text-align:center;
+    margin-top:40px;
+}
+
+.active{
+    display:block;
+}
+
+/* CARD */
+.card{
+    background:#1E293B;
+    padding:15px;
+    margin:10px auto;
+    border-radius:12px;
+    max-width:850px;
+    text-align:left;
+}
+
+/* BOX */
+.box{
+    background:#38BDF8;
+    color:black;
+    padding:10px;
+    margin:5px;
+    border-radius:6px;
+    display:inline-block;
+}
+
+/* BUTTON */
+button{
+    padding:10px 15px;
+    margin:5px;
+    background:#3B82F6;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563EB;
+}
+
+/* TREE */
+.tree{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.node{
+    background:#38BDF8;
+    color:black;
+    padding:10px 20px;
+    border-radius:8px;
+    margin:5px;
+    font-weight:bold;
+}
+
+.level{
+    display:flex;
+    gap:80px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <h2>DSA Visualizer</h2>
+    <div>
+        <a onclick="show('home')">Home</a>
+        <a onclick="show('linear')">Linear</a>
+        <a onclick="show('nonlinear')">Non Linear</a>
+        <a onclick="show('about')">About</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+    <h1>🚀 Welcome to DSA Visualizer</h1>
+
+    <div class="card">
+        <h2>📦 STACK</h2>
+        <p>• LIFO structure</p>
+        <p>• Insert/delete from top</p>
+        <p>• Used in recursion</p>
+        <p>• Undo operations</p>
+    </div>
+
+    <div class="card">
+        <h2>🚶 QUEUE</h2>
+        <p>• FIFO structure</p>
+        <p>• Insert rear, delete front</p>
+        <p>• Scheduling systems</p>
+        <p>• Ticket processing</p>
+    </div>
+
+    <div class="card">
+        <h2>📊 ARRAY</h2>
+        <p>• Index based structure</p>
+        <p>• Fast access O(1)</p>
+        <p>• Continuous memory</p>
+        <p>• Same type elements</p>
+    </div>
+
+    <div class="card">
+        <h2>🔗 LINKED LIST</h2>
+        <p>• Node based structure</p>
+        <p>• Dynamic memory</p>
+        <p>• Easy insertion/deletion</p>
+        <p>• No continuous memory</p>
+    </div>
+
+    <div class="card">
+        <h2>🌳 TREE</h2>
+        <p>• Hierarchical structure</p>
+        <p>• Parent-child relation</p>
+        <p>• File system model</p>
+        <p>• Efficient searching</p>
+    </div>
+
+    <div class="card">
+        <h2>🌐 GRAPH</h2>
+        <p>• Nodes & edges</p>
+        <p>• Directed / Undirected</p>
+        <p>• Social networks</p>
+        <p>• Shortest path algorithms</p>
+    </div>
+
+</div>
+
+<!-- LINEAR (CLEAN - NO LINES) -->
+<div id="linear" class="section">
+    <h1>Linear Data Structures</h1>
+
+    <div class="card">
+
+        <h2>📊 Arrays</h2>
+        <p>Index based structure, fast access, continuous memory</p>
+        <button onclick="show('array')">Open Array</button>
+
+        <div style="height:15px"></div>
+
+        <h2>📦 Stack</h2>
+        <p>LIFO structure, push & pop from top</p>
+        <button onclick="show('stack')">Open Stack</button>
+
+        <div style="height:15px"></div>
+
+        <h2>🚶 Queue</h2>
+        <p>FIFO structure, front & rear operations</p>
+        <button onclick="show('queue')">Open Queue</button>
+
+        <div style="height:15px"></div>
+
+        <h2>🔗 Linked List</h2>
+        <p>Node based dynamic memory structure</p>
+        <button onclick="show('linkedlist')">Open Linked List</button>
+
+    </div>
+
+    <button onclick="show('home')">⬅ Back</button>
+</div>
+
+<!-- ARRAY -->
+<div id="array" class="section">
+    <h1>Array</h1>
+    <input id="arrInput" type="number">
+    <button onclick="arrInsert()">Insert</button>
+    <button onclick="arrDelete()">Delete</button>
+    <div id="arrBox"></div>
+    <br>
+    <button onclick="show('linear')">⬅ Back</button>
+</div>
+
+<!-- STACK -->
+<div id="stack" class="section">
+    <h1>Stack</h1>
+    <input id="stackInput" type="number">
+    <button onclick="push()">Push</button>
+    <button onclick="pop()">Pop</button>
+    <div id="stackBox"></div>
+    <br>
+    <button onclick="show('linear')">⬅ Back</button>
+</div>
+
+<!-- QUEUE -->
+<div id="queue" class="section">
+    <h1>Queue</h1>
+    <input id="queueInput" type="number">
+    <button onclick="enqueue()">Enqueue</button>
+    <button onclick="dequeue()">Dequeue</button>
+    <div id="queueBox"></div>
+    <br>
+    <button onclick="show('linear')">⬅ Back</button>
+</div>
+
+<!-- LINKED LIST -->
+<div id="linkedlist" class="section">
+    <h1>Linked List</h1>
+    <input id="llInput" type="number">
+    <button onclick="llInsert()">Insert</button>
+    <button onclick="llDelete()">Delete</button>
+    <div id="llBox"></div>
+    <br>
+    <button onclick="show('linear')">⬅ Back</button>
+</div>
+
+<!-- NON LINEAR -->
+<div id="nonlinear" class="section">
+    <h1>Non Linear Structures</h1>
+
+    <button onclick="showTree()">Tree View</button>
+    <button onclick="showGraph()">Graph View</button>
+
+    <div id="visual"></div>
+
+    <br>
+    <button onclick="show('home')">⬅ Back</button>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+    <div class="card">
+        <h2>About</h2>
+
+        <p>• Professional DSA learning platform</p>
+        <p>• Built using HTML, CSS, JavaScript</p>
+        <p>• Interactive visualizations</p>
+        <p>• Helps in interview preparation</p>
+        <p>• Beginner to advanced learning support</p>
+
+    </div>
+
+    <button onclick="show('home')">⬅ Back</button>
+</div>
+
+<script>
+
+/* NAV */
+function show(id){
+    document.querySelectorAll(".section")
+    .forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* ARRAY */
+let arr=[];
+function arrInsert(){
+    arr.push(Number(document.getElementById("arrInput").value));
+    render("arrBox",arr);
+}
+function arrDelete(){
+    arr.pop();
+    render("arrBox",arr);
+}
+
+/* STACK */
+let stack=[];
+function push(){
+    stack.push(Number(document.getElementById("stackInput").value));
+    render("stackBox",stack.slice().reverse());
+}
+function pop(){
+    stack.pop();
+    render("stackBox",stack.slice().reverse());
+}
+
+/* QUEUE */
+let queue=[];
+function enqueue(){
+    queue.push(Number(document.getElementById("queueInput").value));
+    render("queueBox",queue);
+}
+function dequeue(){
+    queue.shift();
+    render("queueBox",queue);
+}
+
+/* LINKED LIST */
+let ll=[];
+function llInsert(){
+    ll.push(Number(document.getElementById("llInput").value));
+    render("llBox",ll);
+}
+function llDelete(){
+    ll.pop();
+    render("llBox",ll);
+}
+
+/* RENDER */
+function render(id,data){
+    let box=document.getElementById(id);
+    box.innerHTML="";
+    data.forEach(v=>{
+        box.innerHTML+=`<div class="box">${v}</div>`;
+    });
+}
+
+/* TREE */
+function showTree(){
+    document.getElementById("visual").innerHTML=`
+    <div class="card">
+        <h3>🌳 Tree Structure</h3>
+        <div class="tree">
+            <div class="node">Root</div>
+            <div class="level">
+                <div class="node">Left</div>
+                <div class="node">Right</div>
+            </div>
+        </div>
+    </div>`;
+}
+
+/* GRAPH */
+function showGraph(){
+    document.getElementById("visual").innerHTML=`
+    <div class="card">
+        <h3>🌐 Graph Structure</h3>
+        <div class="box">A</div>
+        <div class="box">B</div>
+        <div class="box">C</div>
+    </div>`;
+}
+
+</script>
+
+</body>
+</html>
